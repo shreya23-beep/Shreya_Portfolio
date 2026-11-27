@@ -23,7 +23,6 @@ import { PROJECTS, Project } from '../../data/portfolio';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { AnimatedSection } from '../AnimatedSection';
 import { TiltCard } from '../Effects/TiltCard';
-import { ProjectListHoverPreview } from './ProjectListHoverPreview';
 
 export const FeaturedProjects: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
@@ -652,11 +651,6 @@ export const FeaturedProjects: React.FC = () => {
               </div>
             )}
           </div>
-        </AnimatedSection>
-
-        {/* Floating Velocity-Tilt Cursor Preview Text List */}
-        <AnimatedSection direction="up" delay={150}>
-          <ProjectListHoverPreview />
         </AnimatedSection>
       </div>
     </section>
