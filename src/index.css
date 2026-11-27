@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #FAF8EE;
+    color: #413E3D;
+  }
+
+  body {
+    background-color: #FAF8EE;
+    color: #413E3D;
+    overflow-x: hidden;
+  }
+
+  /* Custom warm scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #FAF8EE;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #D3BBA3;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #5C4132;
+  }
+}
+
+/* Editorial Minimalist Cards */
+.editorial-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(211, 187, 163, 0.6);
+  box-shadow: 0 4px 20px -2px rgba(92, 65, 50, 0.05);
+  transition: all 0.25s ease-in-out;
+}
+
+.editorial-card:hover {
+  border-color: #B85D19;
+  box-shadow: 0 8px 30px -4px rgba(92, 65, 50, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Orange Block styling specifically requested for Anveshan & Nebius */
+.orange-highlight-block {
+  background-color: #FFF7ED;
+  border: 1.5px solid #F97316;
+  box-shadow: 0 4px 20px -2px rgba(249, 115, 22, 0.12);
+}
+
+.orange-highlight-block:hover {
+  border-color: #EA580C;
+  box-shadow: 0 8px 30px -4px rgba(249, 115, 22, 0.2);
+}
+
+/* Soft paper texture effect */
+.paper-subtle {
+  background-color: #F8F5EC;
+  border: 1px solid rgba(211, 187, 163, 0.4);
+}
+
+/* Infinite Marquee Animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Toast entrance */
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-toast {
+  animation: toastSlideUp 0.25s ease-out forwards;
+}
+
+/* Sliding Animations */
+@keyframes slideInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(45px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-45px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-right {
+  animation: slideInRight 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-left {
+  animation: slideInLeft 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: slideInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth Section Anchoring with Navigation Offset */
+section {
+  scroll-margin-top: 5rem;
+}
+
+/* Card Hover Lift & Border Shifting */
+.hover-lift {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px -4px rgba(92, 65, 50, 0.12);
+  border-color: #B85D19;
+}
+
+/* Smooth Cross-Fade for Filtering */
+.filter-crossfade {
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom Cursor Hide on Touch Devices */
+@media (hover: none) and (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
